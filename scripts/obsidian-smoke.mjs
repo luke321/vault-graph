@@ -476,6 +476,77 @@ try {
       rc.menu + " contextmenu events, " + rc.node + " rightClickNode events over two right-clicks; " + instances);
   }
 
+  // github#209
+  if (selected("linked to pins")) {
+    const n0 = errorsBefore();
+    const probe = "03 - Resources/Zz Pin Link Probe.md";
+    const SHOWN = "(function(){ var api = " + VIEW + ".handle.api, n = 0; api.graph.forEachNode(function (id) {" +
+                  " var d = api.renderer.getNodeDisplayData(id); if (d && !d.hidden) n++; }); return n; })()";
+    const UI = "(function(){ var b = " + VIEW + ".contentEl.querySelector('#vg-pinlinks');" +
+               " return b ? { pressed: b.getAttribute('aria-pressed'), disabled: b.disabled } : null; })()";
+    const CLICK = "(function(){ var b = " + VIEW + ".contentEl.querySelector('#vg-pinlinks'); if (b) b.click(); })(); void 0";
+    const STILL = "(function(){ var api = " + VIEW + ".handle.api, s = 0; api.graph.forEachNode(function (id, a) {" +
+                  " var d = api.renderer.getNodeDisplayData(id); s += a.x + a.y + (d && !d.hidden ? d.size : 0); }); return s; })()";
+    const still = async () => {
+      let prev = null, same = 0;
+      for (const deadline = Date.now() + 15000; Date.now() < deadline;) {
+        const s = await E(STILL).catch(() => null);
+        if (s !== null && s === prev) { if (++same >= 4) return; } else same = 0;
+        prev = s;
+        await sleep(150);
+      }
+    };
+    const rightClick = async () => {
+      const a = await noteAt(c, id);
+      await mouse(c, "mouseMoved", a.x, a.y, { buttons: 0 });
+      await sleep(150);
+      await mouse(c, "mousePressed", a.x, a.y, { button: "right", clickCount: 1, buttons: 2 });
+      await mouse(c, "mouseReleased", a.x, a.y, { button: "right", clickCount: 1, buttons: 0 });
+      await mouse(c, "mouseMoved", 3, 3, { buttons: 0 });
+      await still();
+    };
+    const idle = await E(UI);
+    const all = await E(SHOWN);
+    await rightClick();
+    const armed = await E(UI);
+    await E(CLICK);
+    await still();
+    const on = await E(SHOWN), onUi = await E(UI);
+    const target = await E(VIEW + ".handle.api.graph.getNodeAttribute(" + JSON.stringify(id) + ", 'path').replace(/\\.md$/, '')");
+    const order0 = await E(VIEW + ".handle.api.graph.order");
+    await E("(function(){ return app.vault.create(" + JSON.stringify(probe) +
+      ", '---\\ncreated: 2026-09-09\\n---\\n# Zz Pin Link Probe\\n\\nSee [[' + " + JSON.stringify(target) + " + ']].\\n')" +
+      ".then(function(){ return 1; }, function(e){ return 'ERR ' + e.message; }); })()");
+    for (const deadline = Date.now() + 15000; Date.now() < deadline;) {
+      const o = await E(VIEW + ".handle.api.graph.order").catch(() => order0);
+      if (o === order0 + 1) break;
+      await sleep(150);
+    }
+    await still();
+    const grown = await E(SHOWN), liveUi = await E(UI), order1 = await E(VIEW + ".handle.api.graph.order");
+    await E("(function(){ var f = app.vault.getAbstractFileByPath(" + JSON.stringify(probe) + ");" +
+      " return f ? app.vault.delete(f).then(function(){ return 1; }, function(){ return 0; }) : 0; })()");
+    for (const deadline = Date.now() + 15000; Date.now() < deadline;) {
+      if ((await E(VIEW + ".handle.api.graph.order").catch(() => order1)) === order0) break;
+      await sleep(150);
+    }
+    await still();
+    await E(CLICK);
+    await still();
+    const off = await E(SHOWN), offUi = await E(UI);
+    await rightClick();
+    const unpinned = await E(UI), back = await E(SHOWN);
+    const errs = errorsSince(n0);
+    report(!!idle && idle.disabled && !!armed && !armed.disabled && on < all && onUi.pressed === "true" &&
+           order1 === order0 + 1 && grown === on + 1 && liveUi.pressed === "true" &&
+           off === all && offUi.pressed === "false" && unpinned.disabled && back === all && errs.length === 0,
+      "Linked to pins narrows the plugin view to the pin and its links, and a note linking in arrives through Follow the vault",
+      "toggle " + JSON.stringify(idle) + " with nothing pinned; " + all + " drawn -> right-click pin, toggle " + JSON.stringify(armed) +
+      " -> on: " + on + " drawn, " + JSON.stringify(onUi) + " -> a note linking to it written: " + order0 + " -> " + order1 +
+      " notes, " + grown + " drawn, toggle " + JSON.stringify(liveUi) + " -> deleted, off: " + off + " drawn -> unpinned: " +
+      back + " drawn, toggle " + JSON.stringify(unpinned) + "; " + errs.length + " errors");
+  }
+
   if (selected("double-click")) {
     const box = await stageBox(c);
     const fitRatio = await E(VIEW + ".handle.api.renderer.getCamera().getState().ratio");

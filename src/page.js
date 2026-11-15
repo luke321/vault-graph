@@ -3337,11 +3337,11 @@ function mountVaultGraph(root, data, deps) {
     return !m.n || !!m.set[noteOf(id)];
   }
 
+  function pinsHeld() { return state.pinned.some(function (p) { return graph.hasNode(p); }); }
+
   invalidatesOnData("pin links", function () {
     pinLinkMemo = { of: null, ver: -1, n: 0, set: dict() };
-    if (state.pinLinks && !state.pinned.some(function (p) { return graph.hasNode(p); })) {
-      state.pinLinks = false;
-    }
+    if (state.pinLinks && !pinsHeld()) state.pinLinks = false;
     syncPinLinksUI();
   });
 
@@ -3349,12 +3349,12 @@ function mountVaultGraph(root, data, deps) {
     var b = /** @type {HTMLButtonElement | null} */ ($("pinlinks"));
     if (!b) return;
     b.setAttribute("aria-pressed", state.pinLinks ? "true" : "false");
-    b.disabled = !state.pinned.length;
+    b.disabled = !pinsHeld();
   }
 
   /** @param {boolean} on */
   function setPinLinks(on) {
-    on = !!on && state.pinned.length > 0;
+    on = !!on && pinsHeld();
     if (state.pinLinks === on) { syncPinLinksUI(); return; }
     state.pinLinks = on;
     syncPinLinksUI();
@@ -3374,7 +3374,7 @@ function mountVaultGraph(root, data, deps) {
     pinnedPlan = null;
     // github#209 -- a pin change re-packs the filter; the last pin ends it
     var linked = state.pinLinks;
-    if (!state.pinned.length) state.pinLinks = false;
+    if (!pinsHeld()) state.pinLinks = false;
     if (linked) {
       buildLegend();
       cascade(releaseHover, { colToggle: true });
