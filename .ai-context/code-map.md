@@ -4,7 +4,7 @@
 declarations of the files too large to read top to bottom, with line numbers. Open the
 range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 
-## `src/page.js` — 12821 lines, 38 sections, 537 functions
+## `src/page.js` — 12821 lines, 38 sections, 538 functions
 
 ### Sections
 
@@ -199,6 +199,7 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 | 3316 | `pinLinkMembers` |
 | 3332 | `pinLinksLive` |
 | 3335 | `pinLinked` |
+| 3340 | `pinsHeld` |
 | 3348 | `syncPinLinksUI` |
 | 3356 | `setPinLinks` |
 | 3366 | `releaseHover` |
