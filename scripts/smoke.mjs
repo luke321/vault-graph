@@ -6957,6 +6957,142 @@ check("a pin hidden by a filter is skipped, not released", async (p) => {
                        `${after} held` };
 }, { on: "all" });
 
+// github#209
+const PIN_LINKS_JS = `
+  window.__pl = {
+    ui: function () { var b = document.getElementById("vg-pinlinks");
+      return b ? { pressed: b.getAttribute("aria-pressed"), disabled: b.disabled } : null; },
+    click: function () { var b = document.getElementById("vg-pinlinks"); if (b) b.click(); },
+    drawn: function () { var out = [];
+      __vg.graph.forEachNode(function (id) { if ((__vg.alpha[id] || 0) > 0.999) out.push(id); });
+      return out.sort(); },
+    want: function (all) { var on = {}, set = {}, idOf = {}, near = {}, d = __vg.data();
+      all.forEach(function (id) { on[id] = 1; });
+      __vg.graph.forEachNode(function (id, a) { idOf[a.path] = id; });
+      d.edges.forEach(function (e) {
+        var a = idOf[d.nodes[e.s].id], b = idOf[d.nodes[e.t].id];
+        (near[a] || (near[a] = [])).push(b); (near[b] || (near[b] = [])).push(a);
+      });
+      __vg.pinned().forEach(function (p) {
+        if (on[p]) set[p] = 1;
+        (near[p] || []).forEach(function (o) { if (on[o]) set[o] = 1; });
+      });
+      return Object.keys(set).sort(); },
+    same: function (a, b) { return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); },
+    floor: function () { return __vg.dotWhy(__vg.graph.nodes()[0]).countFloorPx; }
+  };`;
+
+check("linked to pins keeps the pins and their direct links, inside the locked rings", async (p) => {
+  const storedWas = await storeSnap(p);
+  await p.eval(PIN_LINKS_JS);
+  await p.eval(`__vg.clearPins(); void 0`);
+  await settle(p);
+  const idle = await p.j(`__pl.ui()`);
+  await p.eval(`__pl.click(); void 0`);
+  await settle(p);
+  const r0 = await p.j(`(function(){ return { all: __pl.drawn(), lock: JSON.stringify(__vg.geomLock),
+    live: __vg.pinLinksLive(), filtered: __vg.filterOn() }; })()`);
+  const ids = await pinN(p, 2);
+  const armed = await p.j(`__pl.ui()`);
+  await p.eval(`__pl.click(); void 0`);
+  await settle(p);
+  const all = JSON.stringify(r0.all);
+  const two = await p.j(`(function(){ var d = __pl.drawn(), w = __pl.want(${all});
+    var floor = __pl.floor(), want = Math.min(7.5, 1.5 + 0.7 * Math.log2(${r0.all.length} / Math.max(1, d.length)));
+    return { ui: __pl.ui(), n: d.length, wantN: w.length, same: __pl.same(d, w), live: __vg.pinLinksLive(),
+             filtered: __vg.filterOn(), lock: JSON.stringify(__vg.geomLock) === ${JSON.stringify(r0.lock)},
+             floor: +floor.toFixed(4), floorWant: +want.toFixed(4), floorOff: Math.abs(floor - want) }; })()`);
+  // github#209 -- the cascade landed where a fresh relayout puts it
+  await p.eval(LIVE_JS);
+  const parity = await p.j(`(function(){ var a = window.__live.snap();
+    __vg.syncAlpha(); __vg.applyLayout(false); __vg.applyLayout(false); __vg.renderer.refresh();
+    return window.__live.drift(a, window.__live.snap()); })()`);
+  await p.eval(`__vg.pin(${JSON.stringify(ids[1])}); void 0`);
+  await settle(p);
+  const one = await p.j(`(function(){ var d = __pl.drawn(), w = __pl.want(${all});
+    return { n: d.length, wantN: w.length, same: __pl.same(d, w) }; })()`);
+  await p.eval(`__pl.click(); void 0`);
+  await settle(p);
+  const off = await p.j(`(function(){ var d = __pl.drawn();
+    return { ui: __pl.ui(), same: __pl.same(d, ${all}), n: d.length, live: __vg.pinLinksLive() }; })()`);
+  await p.eval(`__pl.click(); void 0`);
+  await settle(p);
+  await p.eval(`__vg.clearPins(); void 0`);
+  await settle(p);
+  const cleared = await p.j(`(function(){ var d = __pl.drawn();
+    return { ui: __pl.ui(), same: __pl.same(d, ${all}), n: d.length, live: __vg.pinLinksLive() }; })()`);
+  await storeBack(p, storedWas);
+  const ok = !!idle && idle.disabled && idle.pressed === "false" && !r0.live && !r0.filtered &&
+             !!armed && !armed.disabled && armed.pressed === "false" &&
+             two.ui.pressed === "true" && two.live && two.filtered && two.same && two.n < r0.all.length &&
+             two.lock && two.floorOff < 1e-6 && parity.moved === 0 && parity.worstSize < 0.02 &&
+             one.same && one.n <= two.n &&
+             off.same && !off.live && off.ui.pressed === "false" &&
+             cleared.same && !cleared.live && cleared.ui.pressed === "false" && cleared.ui.disabled;
+  return { ok, detail: `idle ${JSON.stringify(idle)}, a click with nothing pinned left ${r0.all.length} drawn; ` +
+                       `two pins: ${two.n} drawn (want ${two.wantN}${two.same ? "" : ", NOT THE SAME SET"}), ` +
+                       `rings ${two.lock ? "locked" : "MOVED"}, floor ${two.floor}px (want ${two.floorWant}), ` +
+                       `a fresh layout moves ${parity.moved}, resizes by ${parity.worstSize}px at most; ` +
+                       `one pin: ${one.n} (want ${one.wantN}); off: ${off.n}; on, then pins cleared: ` +
+                       `${cleared.n}, toggle ${JSON.stringify(cleared.ui)}` };
+}, { on: "all" });
+
+// github#209
+check("linked to pins survives a live rebuild, and takes in a note that links to a pin", async (p) => {
+  const storedWas = await storeSnap(p);
+  await settle(p);
+  await p.eval(PIN_LINKS_JS);
+  await p.eval(LIVE_JS);
+  await pinN(p, 1);
+  await p.eval(`__vg.setPinLinks(true); void 0`);
+  await settle(p);
+  const before = await p.j(`__pl.drawn().length`);
+  const r = await p.j(`(function(){
+    window.__live.orig = window.__live.clone();
+    var d = window.__live.withOneMore("__live/Zz Pin Link Probe.md");
+    var res = __vg.applyData(d);
+    var probe = null;
+    __vg.graph.forEachNode(function (i, a) { if (a.path === "__live/Zz Pin Link Probe.md") probe = i; });
+    return { res: res, probe: probe };
+  })()`);
+  await settle(p);
+  const lone = await p.j(`(function(){ var probe = ${JSON.stringify(r.probe)};
+    return { live: __vg.pinLinksLive(), ui: __pl.ui(), n: __pl.drawn().length,
+             probeShown: probe !== null && (__vg.alpha[probe] || 0) > 0.004 }; })()`);
+  const r2 = await p.j(`(function(){
+    var d = JSON.parse(JSON.stringify(window.__live.orig));
+    var host = d.nodes[Math.floor(d.nodes.length / 2)];
+    d.nodes.push({ id: "__live/Zz Pin Link Probe.md", label: "Zz Pin Link Probe", folder: host.folder,
+                   dirs: (host.dirs || []).slice(), sub: host.sub || "", type: "note",
+                   tags: [], created: host.created, touched: host.touched, words: 0, deg: 0 });
+    var pinPath = __vg.graph.getNodeAttribute(__vg.pinned()[0], "path"), at = -1;
+    d.nodes.forEach(function (n, i) { if (n.id === pinPath) at = i; });
+    d.nodes[d.nodes.length - 1].deg = 1;
+    d.edges.push({ s: d.nodes.length - 1, t: at, w: 1 });
+    var res = __vg.applyData(d);
+    return { res: res, at: at };
+  })()`);
+  await settle(p);
+  const linked = await p.j(`(function(){ var probe = null;
+    __vg.graph.forEachNode(function (i, a) { if (a.path === "__live/Zz Pin Link Probe.md") probe = i; });
+    return { live: __vg.pinLinksLive(), n: __pl.drawn().length,
+             probeShown: probe !== null && (__vg.alpha[probe] || 0) > 0.999 }; })()`);
+  // github#209 -- pins first: a rebuild retakes the ring lock without the hub's notes
+  await p.eval(`__vg.clearPins(); void 0`);
+  await settle(p);
+  const after = await p.j(`__vg.pinLinksLive()`);
+  await p.j(`__vg.applyData(window.__live.orig)`);
+  await settle(p);
+  await storeBack(p, storedWas);
+  const ok = r.res.applied && lone.live && lone.ui.pressed === "true" && !lone.probeShown &&
+             lone.n === before && r2.res.applied && r2.at >= 0 && linked.live && linked.probeShown &&
+             linked.n === before + 1 && !after;
+  return { ok, detail: `${before} drawn with one pin; an unlinked arrival: ${r.res.applied ? "applied" : "REFUSED " + r.res.reason}, ` +
+                       `filter ${lone.live ? "kept" : "LOST"}, ${lone.n} drawn, arrival ${lone.probeShown ? "SHOWN" : "hidden"}; ` +
+                       `linked to the pin: ${linked.n} drawn, arrival ${linked.probeShown ? "shown" : "HIDDEN"}; ` +
+                       `cleared: filter ${after ? "STILL ON" : "off"}` };
+}, { on: "all", leaves: ["vg.shown", "press.vg-legend"] });
+
 // github#12 -- PIN_MAX in src/page.js; a change there changes this
 const PIN_MAX = 13;
 

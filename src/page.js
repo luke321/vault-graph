@@ -889,6 +889,7 @@ function mountVaultGraph(root, data, deps) {
    * @property {boolean} curveEdges
    * @property {boolean} logoTwoRing
    * @property {string[]} pinned
+   * @property {boolean} pinLinks                              only the pins and their links; github#209
    */
   /** @type {State} */
   var state = {
@@ -918,7 +919,8 @@ function mountVaultGraph(root, data, deps) {
     heatEnd: null,
     curveEdges: true,
     logoTwoRing: true,
-    pinned: []
+    pinned: [],
+    pinLinks: false
   };
 
   // github#72, design/0014
@@ -3282,6 +3284,7 @@ function mountVaultGraph(root, data, deps) {
     while (state.pinned.length > PIN_MAX) {
       state.pinned.splice(state.pinned[0] === id ? 1 : 0, 1);
     }
+    pinVer++;
     return true;
   }
 
@@ -3290,6 +3293,7 @@ function mountVaultGraph(root, data, deps) {
     var i = state.pinned.indexOf(noteOf(id));
     if (i < 0) return false;
     state.pinned.splice(i, 1);
+    pinVer++;
     return true;
   }
 
@@ -3297,6 +3301,62 @@ function mountVaultGraph(root, data, deps) {
   function togglePin(id) {
     if (!unpin(id)) pin(id);
     hubChanged(true);
+  }
+
+  // github#209
+  var pinVer = 0;
+  /** @type {{ of: string[] | null, ver: number, n: number, set: Record<string, boolean> }} */
+  var pinLinkMemo = { of: null, ver: -1, n: 0, set: dict() };
+
+  // github#209 -- every pin anchors, whatever else is filtered
+  function pinLinkMembers() {
+    var m = pinLinkMemo;
+    if (m.of === state.pinned && m.ver === pinVer) return m;
+    /** @type {Record<string, boolean>} */
+    var set = dict();
+    var n = 0;
+    state.pinned.forEach(function (p) {
+      if (!graph.hasNode(p)) return;
+      n++;
+      set[p] = true;
+      (adj[p] || []).forEach(function (e) { set[e.o] = true; });
+    });
+    pinLinkMemo = { of: state.pinned, ver: pinVer, n: n, set: set };
+    return pinLinkMemo;
+  }
+
+  function pinLinksLive() { return state.pinLinks && pinLinkMembers().n > 0; }
+
+  /** @param {string} id */
+  function pinLinked(id) {
+    var m = pinLinkMembers();
+    return !m.n || !!m.set[noteOf(id)];
+  }
+
+  invalidatesOnData("pin links", function () {
+    pinLinkMemo = { of: null, ver: -1, n: 0, set: dict() };
+    if (state.pinLinks && !state.pinned.some(function (p) { return graph.hasNode(p); })) {
+      state.pinLinks = false;
+    }
+    syncPinLinksUI();
+  });
+
+  function syncPinLinksUI() {
+    var b = /** @type {HTMLButtonElement | null} */ ($("pinlinks"));
+    if (!b) return;
+    b.setAttribute("aria-pressed", state.pinLinks ? "true" : "false");
+    b.disabled = !state.pinned.length;
+  }
+
+  /** @param {boolean} on */
+  function setPinLinks(on) {
+    on = !!on && state.pinned.length > 0;
+    if (state.pinLinks === on) { syncPinLinksUI(); return; }
+    state.pinLinks = on;
+    syncPinLinksUI();
+    releaseHover();
+    buildLegend();
+    cascade(releaseHover, { colToggle: true });
   }
 
   function releaseHover() {
@@ -3308,9 +3368,16 @@ function mountVaultGraph(root, data, deps) {
   function hubChanged(animate) {
     releaseHover();
     pinnedPlan = null;
-    applyLayout(!!animate, releaseHover);
+    // github#209 -- a pin change re-packs the filter; the last pin ends it
+    var linked = state.pinLinks;
+    if (!state.pinned.length) state.pinLinks = false;
+    if (linked) {
+      buildLegend();
+      cascade(releaseHover, { colToggle: true });
+    } else applyLayout(!!animate, releaseHover);
     placeLogo();
     persistPins();
+    syncPinLinksUI();
   }
 
   // github#143, decisions/0014 -- version 1 was the runtime ids, which move
@@ -5786,7 +5853,8 @@ function mountVaultGraph(root, data, deps) {
     var h = state.hidden[state.dim];
     if (h) for (var g in h) if (h[g]) return true;
     for (var k in state.hiddenSub) if (state.hiddenSub[k]) return true;
-    return false;
+    // github#209
+    return pinLinksLive();
   }
   // github#186 -- every dot's size at the unfiltered rest: a filter's bound
   /** @type {Record<string, number>} */
@@ -5836,11 +5904,12 @@ function mountVaultGraph(root, data, deps) {
     var sMaxR = lastMaxR, sScale = sizeScale, sPin = pinnedPlan, sKeep = planKeep;
     var sCellNow = cellNow, sEdgeNow = edgeNow, sFitPos = fitPos;
     var sTrace = trace, sProbe = probe, sDbg = DBG.cells;
-    var sSeats = pathSeats;
+    var sSeats = pathSeats, sLinks = state.pinLinks;
     try {
       pathSeats = dict();
       state.from = state.to = state.until = null;
       seedHidden(); state.hiddenSub = dict();
+      state.pinLinks = false;
       alpha = dict();
       graph.forEachNode(function (id) { alpha[id] = visible(id) ? 1 : 0; });
       visSrc = visDst = dict(); visEase = 1;
@@ -5854,7 +5923,7 @@ function mountVaultGraph(root, data, deps) {
     } finally {
       state.from = sFrom; state.to = sTo; state.until = sUntil;
       if (sHid) state.hidden[state.dim] = sHid; else delete state.hidden[state.dim];
-      state.hiddenSub = sSub;
+      state.hiddenSub = sSub; state.pinLinks = sLinks;
       alpha = sAlpha; visSrc = sSrc; visDst = sDst; visEase = sEase;
       if (sBand && BAND) { Object.assign(BAND.i, sBand.i); Object.assign(BAND.o, sBand.o); }
       dotFit = sFit; cellRoom = sCell; edgeCap = sEdge; hubRow0 = sHub; ovCells = sOv;
@@ -5932,6 +6001,8 @@ function mountVaultGraph(root, data, deps) {
         if (state.hiddenSub[key]) return false;
       }
     }
+    // github#209
+    if (state.pinLinks && !pinLinked(id)) return false;
     return true;
   }
 
@@ -8095,6 +8166,9 @@ function mountVaultGraph(root, data, deps) {
     hideTip();
     /** @type {HTMLInputElement} */ ($("q")).value = "";    $("hits").replaceChildren();
     state.from = null; state.to = null; state.heatEnd = null;
+    // github#209
+    state.pinLinks = false;
+    syncPinLinksUI();
     // github#70 -- through setHeatSource, so the tally is rebuilt with it
     setHeatSource("created");
     syncRecentUI();
@@ -8147,6 +8221,9 @@ function mountVaultGraph(root, data, deps) {
     syncDimUI();
     // github#203
     if ($("parents")) $("parents").onclick = function () { setParentTagsOnly(!parentTagsOnly, true); };
+    // github#209
+    if ($("pinlinks")) $("pinlinks").onclick = function () { setPinLinks(!state.pinLinks); };
+    syncPinLinksUI();
 
     // github#131, design/0019 -- the two readings
     if ($("tabgroups")) $("tabgroups").onclick = function () { setReading("groups"); };
@@ -12089,7 +12166,8 @@ function mountVaultGraph(root, data, deps) {
                                    from: state.from, to: state.to, heatEnd: state.heatEnd,
                                    timelineUntil: state.until,
                                    markDay: state.markDay, shown: pts.length,
-                                   heatSource: state.heatSource, recent: state.recent },
+                                   heatSource: state.heatSource, recent: state.recent,
+                                   pinLinks: pinLinksLive() },
                         room: { i: r3n(pitchUnits("i")), o: r3n(pitchUnits("o")) },
                         minArcDeg: r3(lastMinArc * 180 / Math.PI),
                         spacing: { spOuter: r3(bandOf("o").sp),
@@ -12553,6 +12631,10 @@ function mountVaultGraph(root, data, deps) {
                     pin: /** @param {string} id */ function (id) { togglePin(id); },
                     pinned: function () { return state.pinned.slice(); },
                     clearPins: function () { state.pinned = []; hubChanged(false); },
+                    // github#209
+                    setPinLinks: /** @param {boolean} on */ function (on) { setPinLinks(on); },
+                    pinLinksLive: function () { return pinLinksLive(); },
+                    filterOn: function () { return filterOn(); },
                     // github#143 -- what the host is handed, and what it reads back
                     pinsStored: function () { return pinsStored(); },
                     pinsFrom: /** @param {unknown} want */ function (want) { return pinsFrom(want); },

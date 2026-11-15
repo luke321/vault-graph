@@ -304,9 +304,14 @@
   .vault-graph .mini button[aria-pressed="true"], .vault-graph button.btn[aria-pressed="true"],
   .vault-graph .mini button[role="radio"][aria-checked="true"],
   /* github#165 */
-  .vault-graph .mini button[role="menuitemradio"][aria-checked="true"] {
+  .vault-graph .mini button[role="menuitemradio"][aria-checked="true"],
+  /* github#209 */
+  .vault-graph .tools button[aria-pressed="true"] {
     background: var(--accent); border-color: var(--accent); color: #fff;
   }
+  /* github#209 */
+  .vault-graph .tools button:disabled { opacity: .45; cursor: default; }
+  .vault-graph .tools button:disabled:hover { color: var(--text-2); border-color: var(--border); }
 
   /* --------------------------------------------------------- settings ----- */
   .vault-graph .gear {
