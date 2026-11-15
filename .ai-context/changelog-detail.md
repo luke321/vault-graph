@@ -1,4 +1,51 @@
-﻿﻿## 2026-11-08 — the release, the hook and CI's PII step fail closed (`github#208`)
+﻿﻿## 2026-11-15 — Linked to pins: the pins and their direct links, as a filter (`github#209`)
+
+The idea and the first prototype are AndyEveritt's (`github#189`, closed unmerged in favour of
+this one). Nothing was ported. Three questions were settled by measuring the five fixtures'
+built data, every linked note taken as a pin in turn:
+
+| Fixture | notes | 1 hop median / p90 / max | 2 hops median / p90 / max | shared neighbours, two median-degree pins |
+|---|---|---|---|---|
+| demo | 1,403 | 6 / 12 / 126 | 76 / 193 / 945 | 0 |
+| test | 10,002 | 7 / 13 / 353 | 103 / 317 / 4,656 | 0 |
+| shape | 954 | 7 / 13 / 104 | 80 / 171 / 624 | 0 |
+| tag | 891 | 7 / 13 / 107 | 77 / 179 / 614 | 0 |
+| spec | 287 | 6 / 10 / 52 | 43 / 91 / 204 | 0 |
+
+Both directions, because the contract keeps one undirected weight per pair (`design/0020`) and
+none of the 50,057 edges appears twice. One hop, because two reach 47–71% of the vault from the
+busiest note. Any pin, because two median pins share no neighbour on any fixture. Hidden, not
+dimmed: a median pin on the 10k vault has 7 neighbours drawn at 1.78 px radius in the full disc;
+filtered, 8 notes remain and the neighbours draw at the 7.5 px floor.
+
+| Smoke, two busiest pins | drawn: all -> on -> one pin -> off | count floor (px), measured = formula | pins (px), rest -> on |
+|---|---|---|---|
+| demo | 1,403 -> 166 -> 126 -> 1,403 | 3.6555 | 22.4 / 41.3 -> 22.4 / 41.3 |
+| test | 10,002 -> 109 -> 56 -> 10,002 | 6.0639 | 16.6 / 16.6 -> same |
+| shape | 954 -> 151 -> 104 -> 954 | 3.3616 | 50.6 / 50.6 -> same |
+| tag | 891 -> 148 -> 107 -> 891 | 3.3129 | 49.6 / 49.6 -> same |
+| spec | 287 -> 73 -> 52 -> 287 | 2.8826 | 67.6 / 18.3 -> same |
+
+The geometry lock is byte-identical before and under the filter, and a fresh layout after the
+cascade moves 0 notes and resizes none. Walking the filter on and off and sampling every frame
+(demo 128 + 128 frames, 10k 78 + 77), no dot passed 1.00x the larger of its two rests.
+
+**A pin held at its unfiltered size.** The first cut let a pin's dot grow with the filter, since
+a pin keeps all its links on screen. The hub multiplied that, and the two busiest pins'
+clearance went, in a headless capture at 1584x961:
+
+| Fixture | gap at rest | under the filter, before | after |
+|---|---|---|---|
+| demo | +26.6 px | -1.2 (30.4 -> 58.2 px radius) | +26.6 |
+| test | +57.4 | +41.8 | +57.4 |
+| shape | -11.7 | -62.4 | -11.7 |
+| tag | +2.7 | -46.9 | +2.7 |
+| spec | -1.7 | -5.4 | -1.7 |
+
+The overlap at rest on the shape and spec vaults is on `develop` already and is not this change.
+`npm run lint` 0, `check-comments` at its baseline of 350.
+
+## 2026-11-08 — the release, the hook and CI's PII step fail closed (`github#208`)
 
 The 2026-11-07 tooling audit read five places that could report success without having checked.
 Each fix was proved by running the failure it closes, in throwaway repositories only: a bare

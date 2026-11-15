@@ -4,7 +4,7 @@
 declarations of the files too large to read top to bottom, with line numbers. Open the
 range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 
-## `src/page.js` — 12730 lines, 38 sections, 531 functions
+## `src/page.js` — 12821 lines, 38 sections, 537 functions
 
 ### Sections
 
@@ -12,42 +12,42 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 |---|---|
 | 3–254 | types |
 | 255–859 | file-explorer order |
-| 860–929 | state |
-| 930–1158 | graph + base layout |
-| 1159–1932 | grouping |
-| 1933–1936 | positions per group |
-| 1937–2171 | rings layout |
-| 2172–3201 | minimum arc |
-| 3202–3388 | the pinned hub |
-| 3389–3421 | demo automation + debug API — stripped from the plugin build |
-| 3422–3509 | the pinned hub (continued) |
-| 3510–3718 | timeline |
-| 3719–4210 | the recent lens |
-| 4211–5566 | reveal cascade |
-| 5567–5867 | animation |
-| 5868–5937 | render |
-| 5938–5984 | hover tween |
-| 5985–6193 | highlight ramp |
-| 6194–6359 | logo |
-| 6360–6541 | node sizes |
-| 6542–6576 | edge width |
-| 6577–6596 | edge curvature |
-| 6597–6860 | github#144, a lost context |
-| 6861–6862 | group labels |
-| 6863–6881 | tooltip |
-| 6882–6970 | detail panel |
-| 6971–7200 | github#131, design/0019 -- two readings |
-| 7201–8753 | UI |
-| 8754–9548 | overview |
-| 9549–10132 | heatmap |
-| 10133–10136 | demo |
-| 10137–10785 | date range |
-| 10786–11563 | demo automation + debug API — stripped from the plugin build |
-| 11564–11565 | date range (continued) |
-| 11566–11782 | live rebuild |
-| 11783–12116 | go |
-| 12117–12659 | demo automation + debug API — stripped from the plugin build |
-| 12660–12730 | go (continued) |
+| 860–931 | state |
+| 932–1163 | graph + base layout |
+| 1164–1938 | grouping |
+| 1939–1942 | positions per group |
+| 1943–2177 | rings layout |
+| 2178–3207 | minimum arc |
+| 3208–3459 | the pinned hub |
+| 3460–3492 | demo automation + debug API — stripped from the plugin build |
+| 3493–3580 | the pinned hub (continued) |
+| 3581–3789 | timeline |
+| 3790–4281 | the recent lens |
+| 4282–5639 | reveal cascade |
+| 5640–5942 | animation |
+| 5943–6014 | render |
+| 6015–6061 | hover tween |
+| 6062–6270 | highlight ramp |
+| 6271–6436 | logo |
+| 6437–6618 | node sizes |
+| 6619–6653 | edge width |
+| 6654–6673 | edge curvature |
+| 6674–6940 | github#144, a lost context |
+| 6941–6942 | group labels |
+| 6943–6961 | tooltip |
+| 6962–7050 | detail panel |
+| 7051–7280 | github#131, design/0019 -- two readings |
+| 7281–8839 | UI |
+| 8840–9634 | overview |
+| 9635–10218 | heatmap |
+| 10219–10222 | demo |
+| 10223–10871 | date range |
+| 10872–11649 | demo automation + debug API — stripped from the plugin build |
+| 11650–11651 | date range (continued) |
+| 11652–11868 | live rebuild |
+| 11869–12203 | go |
+| 12204–12750 | demo automation + debug API — stripped from the plugin build |
+| 12751–12821 | go (continued) |
 
 ### Functions
 
@@ -93,499 +93,505 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 | 843 | `saveColorsFor` |
 | 848 | `saveSubColorsFor` |
 | 853 | `saveShownFor` |
-| 928 | `invalidatesOnData` |
-| 945 | `edgeAttrsOf` |
-| 968 | `basisFiled` |
-| 970 | `basisDegree` |
-| 983 | `basisShown` |
-| 986 | `basisCount` |
-| 996 | `basisSize` |
-| 1001 | `basisRank` |
-| 1014 | `rankVisible` |
-| 1038 | `dotRamp` |
-| 1061 | `ingest` |
-| 1131 | `buildSubOrder` |
-| 1177 | `fileTags` |
-| 1187 | `buildTagFiling` |
-| 1207 | `fileGroup` |
-| 1214 | `fileSub` |
-| 1222 | `fileDirs` |
-| 1227 | `noteDirs` |
-| 1267 | `groupOf` |
-| 1287 | `noteOf` |
-| 1295 | `addStandIns` |
-| 1317 | · `seat` |
-| 1330 | `dropStandIns` |
-| 1362 | `liveByGroup` |
-| 1378 | `legendSwitchTick` |
-| 1426 | `drawOrder` |
-| 1449 | `groupRank` |
-| 1459 | `drawRank` |
-| 1467 | `drawKey` |
-| 1472 | `byGroupName` |
-| 1477 | `computeOrder` |
-| 1528 | `buildColors` |
-| 1567 | `paletteInfo` |
-| 1577 | `contrastOf` |
-| 1585 | `slotContrast` |
-| 1594 | `slotTitle` |
-| 1597 | · `say` |
-| 1605 | `applyFolderShown` |
-| 1616 | `applyFolderColors` |
-| 1626 | `applySubfolderColors` |
-| 1637 | `subPin` |
-| 1649 | `inDim` |
-| 1673 | `groupHasPinnedSub` |
-| 1685 | `colorOf` |
-| 1691 | `colorWalk` |
-| 1763 | `bandOf` |
-| 1773 | `bandScale` |
-| 1776 | `pitchUnits` |
-| 1789 | `hueOf` |
-| 1795 | `hueBudget` |
-| 1809 | `groupColours` |
-| 1818 | `ladderStep` |
-| 1832 | `previewLadder` |
-| 1849 | `subTintIndex` |
-| 1858 | `subCellIndex` |
-| 1864 | `buildSubShades` |
-| 1894 | `buildUnlinkedTint` |
-| 1914 | `nodeColor` |
-| 1928 | `isHidden` |
-| 2056 | `sweepAngle` |
-| 2058 | `angleSweep` |
-| 2064 | `isOrphan` |
-| 2073 | `gapScale` |
-| 2082 | `seamFall` |
-| 2089 | `seamAngle` |
-| 2100 | `gapFor` |
-| 2108 | `edgeSweep` |
-| 2116 | `arcSpan` |
-| 2117 | `arcFrom` |
-| 2120 | `seamAt` |
-| 2133 | `allocateBand` |
-| 2144 | · `presOf` |
-| 2203 | · · `floorFor` |
-| 2258 | `buildWedgePlan` |
-| 2340 | · `depthOfBand` |
-| 2359 | · `splitFor` |
-| 2472 | · `share` |
-| 2502 | · `bandDensity` |
-| 2514 | · `rowsNeeded` |
-| 2524 | · `padFor` |
-| 2529 | · `usableRef` |
-| 2565 | · · `countOf` |
-| 2567 | · · `applyAssign` |
-| 2583 | · · `spanFor` |
-| 2615 | · · `evaluate` |
-| 2657 | · · `cost` |
-| 2693 | · `heldBand` |
-| 2701 | · `solveBand` |
-| 2764 | · `placeCell` |
-| 2852 | · `depthOf` |
-| 2875 | `ringsLayout` |
-| 3082 | · · · · `slotOf` |
-| 3086 | · · · · `side` |
-| 3209 | `hubRing` |
-| 3217 | `hubSlots` |
-| 3235 | `pinnedIds` |
-| 3244 | `hubPlace` |
-| 3268 | `hubSizeMult` |
-| 3273 | `isPinned` |
-| 3276 | `pin` |
-| 3289 | `unpin` |
-| 3297 | `togglePin` |
-| 3302 | `releaseHover` |
-| 3308 | `hubChanged` |
-| 3322 | `pinsStored` |
-| 3334 | `pinsFrom` |
-| 3353 | `persistPins` |
-| 3358 | `seedPins` |
-| 3384 | `inHubHole` |
-| 3390 | `demoCursorAt` |
-| 3398 | `demoCursorHide` |
-| 3403 | `demoTapAt` |
-| 3424 | `placeHubDrop` |
-| 3439 | `makeFrameCoalescer` |
-| 3443 | · `flush` |
-| 3455 | `bindNodeDrag` |
-| 3496 | · `drop` |
-| 3543 | `buildTimeline` |
-| 3564 | `buildDateSpan` |
-| 3643 | `rangeLabel` |
-| 3648 | · `iso` |
-| 3653 | `setRangeMs` |
-| 3661 | `rangeChrome` |
-| 3676 | `applyRange` |
-| 3682 | `localKey` |
-| 3707 | `heatDateOf` |
-| 3712 | `isMarkedDay` |
-| 3742 | `recentWindow` |
-| 3767 | `setRecent` |
-| 3789 | `inRecent` |
-| 3795 | `setHeatSource` |
-| 3811 | `isHighlighted` |
-| 3828 | `cellNoteFrac` |
-| 3853 | `wedgeEdges` |
-| 3870 | · · `sw` |
-| 3884 | · · `drawnFrac` |
-| 3892 | · · `noteFrac` |
-| 3911 | · · · `deg` |
-| 3928 | `drawWedgeDebug` |
-| 3968 | · `vp` |
-| 3972 | · `tint` |
-| 4007 | · · · · `mid` |
-| 4034 | · · · `angOf` |
-| 4050 | · · · `chord` |
-| 4067 | · · · `sweepA` |
-| 4069 | · · · `sweepB` |
+| 930 | `invalidatesOnData` |
+| 947 | `edgeAttrsOf` |
+| 964 | `pinCapped` |
+| 973 | `basisFiled` |
+| 975 | `basisDegree` |
+| 988 | `basisShown` |
+| 991 | `basisCount` |
+| 1001 | `basisSize` |
+| 1006 | `basisRank` |
+| 1019 | `rankVisible` |
+| 1043 | `dotRamp` |
+| 1066 | `ingest` |
+| 1136 | `buildSubOrder` |
+| 1182 | `fileTags` |
+| 1192 | `buildTagFiling` |
+| 1212 | `fileGroup` |
+| 1219 | `fileSub` |
+| 1227 | `fileDirs` |
+| 1232 | `noteDirs` |
+| 1272 | `groupOf` |
+| 1292 | `noteOf` |
+| 1300 | `addStandIns` |
+| 1322 | · `seat` |
+| 1335 | `dropStandIns` |
+| 1368 | `liveByGroup` |
+| 1384 | `legendSwitchTick` |
+| 1432 | `drawOrder` |
+| 1455 | `groupRank` |
+| 1465 | `drawRank` |
+| 1473 | `drawKey` |
+| 1478 | `byGroupName` |
+| 1483 | `computeOrder` |
+| 1534 | `buildColors` |
+| 1573 | `paletteInfo` |
+| 1583 | `contrastOf` |
+| 1591 | `slotContrast` |
+| 1600 | `slotTitle` |
+| 1603 | · `say` |
+| 1611 | `applyFolderShown` |
+| 1622 | `applyFolderColors` |
+| 1632 | `applySubfolderColors` |
+| 1643 | `subPin` |
+| 1655 | `inDim` |
+| 1679 | `groupHasPinnedSub` |
+| 1691 | `colorOf` |
+| 1697 | `colorWalk` |
+| 1769 | `bandOf` |
+| 1779 | `bandScale` |
+| 1782 | `pitchUnits` |
+| 1795 | `hueOf` |
+| 1801 | `hueBudget` |
+| 1815 | `groupColours` |
+| 1824 | `ladderStep` |
+| 1838 | `previewLadder` |
+| 1855 | `subTintIndex` |
+| 1864 | `subCellIndex` |
+| 1870 | `buildSubShades` |
+| 1900 | `buildUnlinkedTint` |
+| 1920 | `nodeColor` |
+| 1934 | `isHidden` |
+| 2062 | `sweepAngle` |
+| 2064 | `angleSweep` |
+| 2070 | `isOrphan` |
+| 2079 | `gapScale` |
+| 2088 | `seamFall` |
+| 2095 | `seamAngle` |
+| 2106 | `gapFor` |
+| 2114 | `edgeSweep` |
+| 2122 | `arcSpan` |
+| 2123 | `arcFrom` |
+| 2126 | `seamAt` |
+| 2139 | `allocateBand` |
+| 2150 | · `presOf` |
+| 2209 | · · `floorFor` |
+| 2264 | `buildWedgePlan` |
+| 2346 | · `depthOfBand` |
+| 2365 | · `splitFor` |
+| 2478 | · `share` |
+| 2508 | · `bandDensity` |
+| 2520 | · `rowsNeeded` |
+| 2530 | · `padFor` |
+| 2535 | · `usableRef` |
+| 2571 | · · `countOf` |
+| 2573 | · · `applyAssign` |
+| 2589 | · · `spanFor` |
+| 2621 | · · `evaluate` |
+| 2663 | · · `cost` |
+| 2699 | · `heldBand` |
+| 2707 | · `solveBand` |
+| 2770 | · `placeCell` |
+| 2858 | · `depthOf` |
+| 2881 | `ringsLayout` |
+| 3088 | · · · · `slotOf` |
+| 3092 | · · · · `side` |
+| 3215 | `hubRing` |
+| 3223 | `hubSlots` |
+| 3241 | `pinnedIds` |
+| 3250 | `hubPlace` |
+| 3274 | `hubSizeMult` |
+| 3279 | `isPinned` |
+| 3282 | `pin` |
+| 3296 | `unpin` |
+| 3305 | `togglePin` |
+| 3316 | `pinLinkMembers` |
+| 3332 | `pinLinksLive` |
+| 3335 | `pinLinked` |
+| 3348 | `syncPinLinksUI` |
+| 3356 | `setPinLinks` |
+| 3366 | `releaseHover` |
+| 3372 | `hubChanged` |
+| 3393 | `pinsStored` |
+| 3405 | `pinsFrom` |
+| 3424 | `persistPins` |
+| 3429 | `seedPins` |
+| 3455 | `inHubHole` |
+| 3461 | `demoCursorAt` |
+| 3469 | `demoCursorHide` |
+| 3474 | `demoTapAt` |
+| 3495 | `placeHubDrop` |
+| 3510 | `makeFrameCoalescer` |
+| 3514 | · `flush` |
+| 3526 | `bindNodeDrag` |
+| 3567 | · `drop` |
+| 3614 | `buildTimeline` |
+| 3635 | `buildDateSpan` |
+| 3714 | `rangeLabel` |
+| 3719 | · `iso` |
+| 3724 | `setRangeMs` |
+| 3732 | `rangeChrome` |
+| 3747 | `applyRange` |
+| 3753 | `localKey` |
+| 3778 | `heatDateOf` |
+| 3783 | `isMarkedDay` |
+| 3813 | `recentWindow` |
+| 3838 | `setRecent` |
+| 3860 | `inRecent` |
+| 3866 | `setHeatSource` |
+| 3882 | `isHighlighted` |
+| 3899 | `cellNoteFrac` |
+| 3924 | `wedgeEdges` |
+| 3941 | · · `sw` |
+| 3955 | · · `drawnFrac` |
+| 3963 | · · `noteFrac` |
+| 3982 | · · · `deg` |
+| 3999 | `drawWedgeDebug` |
+| 4039 | · `vp` |
+| 4043 | · `tint` |
 | 4078 | · · · · `mid` |
-| 4103 | `drawWedgeLegend` |
-| 4143 | `wedgeDebug` |
-| 4162 | `hoverHighlight` |
-| 4176 | `ownsWedge` |
-| 4184 | `isPushed` |
-| 4192 | `willShow` |
-| 4196 | `timeFactor` |
-| 4216 | `present` |
-| 4217 | `syncAlpha` |
-| 4225 | `clearAlpha` |
-| 4230 | `toRgb` |
-| 4244 | `withAlpha` |
-| 4284 | `reducedMotion` |
-| 4289 | `NOW` |
-| 4320 | `freshSkel` |
-| 4326 | `planDiff` |
-| 4383 | `measureFit` |
-| 4448 | `setFitCap` |
-| 4467 | `clearHolds` |
-| 4487 | `traceTag` |
-| 4489 | `tracePut` |
-| 4499 | `pinPlan` |
-| 4528 | `cascade` |
-| 4657 | · `clockwise` |
-| 4665 | · `windowFor` |
-| 4716 | · · `bearingNow` |
-| 4723 | · · `sweepAt` |
-| 4725 | · · `innerOld` |
-| 4730 | · · `innerNew` |
-| 4734 | · · `handAt` |
-| 4736 | · · `fillAt` |
-| 4879 | · `settle` |
-| 4911 | · `weightOf` |
-| 4914 | · `foldWeightOf` |
-| 4960 | · `staticPlan` |
-| 4970 | · `inWorld` |
-| 4985 | · `holdFold` |
-| 5000 | · · `cellsOfG` |
-| 5034 | · · `deepen` |
-| 5039 | · · `record` |
-| 5067 | · · · `byCell` |
-| 5100 | · · `roomOf` |
-| 5155 | · · · `takeCap` |
-| 5170 | · · `pairUp` |
-| 5181 | · · · `take` |
-| 5206 | · `watchdog` |
-| 5224 | · · `radiusOf` |
-| 5268 | · `packFold` |
-| 5349 | · · `rowsAt` |
-| 5359 | · · `depthWalk` |
-| 5368 | · · `thickLock` |
-| 5375 | · · `thickAt` |
-| 5390 | · · `spWalk` |
-| 5415 | · · `walkPair` |
-| 5431 | · · `walkPlan` |
-| 5614 | `probeSample` |
-| 5680 | `assignPositions` |
-| 5690 | `animateTo` |
-| 5714 | · `settle` |
-| 5724 | · `tweenDog` |
-| 5765 | `applyLayout` |
-| 5784 | `filterOn` |
-| 5800 | `takeRestDots` |
-| 5814 | `takeRest` |
-| 5824 | `restAt` |
-| 5830 | `unfilteredRest` |
-| 5876 | `neighboursOf` |
-| 5888 | `syncLazyEdges` |
-| 5907 | `pathKey` |
-| 5917 | `visible` |
-| 5947 | `mixHex` |
-| 5961 | `hoverAmount` |
-| 5966 | `hoverTo` |
-| 5992 | `hlSignature` |
-| 6002 | `hlWalk` |
-| 6034 | `hlSync` |
-| 6043 | `focusSet` |
-| 6059 | `edgeCurveGeom` |
-| 6069 | `drawFocusWeb` |
-| 6114 | `drawHover` |
-| 6145 | `nodeStyle` |
-| 6209 | `ringColors` |
-| 6220 | `outerPresence` |
-| 6232 | `mixColorArrays` |
-| 6245 | `bandColors` |
-| 6274 | `ringColorsSmooth` |
-| 6292 | `ringGradient` |
-| 6325 | `placeLogo` |
-| 6367 | `floorPx` |
-| 6387 | `measureCountFloor` |
-| 6402 | `countFloorPx` |
-| 6426 | `measureSizeScale` |
-| 6439 | `dotWhy` |
-| 6461 | `dotPx` |
-| 6531 | `syncSizeScale` |
-| 6538 | `refreshSizeScale` |
-| 6551 | `measureEdgeMult` |
-| 6558 | `syncEdgeMult` |
-| 6566 | `capEdge` |
-| 6572 | `edgePx` |
-| 6581 | `discR` |
-| 6586 | `curvatureFor` |
-| 6606 | `glostCount` |
-| 6609 | `glostPaint` |
-| 6621 | `glostStopTimer` |
-| 6626 | `glostLost` |
-| 6642 | `glostRestored` |
-| 6655 | `makeRenderer` |
-| 6756 | · · `onDocUp` |
-| 6789 | · `onResize` |
-| 6840 | · `onRightClickStage` |
-| 6852 | · `onDoubleClick` |
-| 6866 | `showTip` |
-| 6880 | `hideTip` |
-| 6897 | `goTo` |
-| 6907 | `trailBackTo` |
-| 6916 | `trailLabel` |
-| 6921 | `trailOff` |
-| 6923 | `trailRefresh` |
-| 6934 | `trailHTML` |
-| 6937 | · `crumb` |
-| 6978 | `cardHome` |
-| 6986 | `setReading` |
-| 7008 | · `onReadMq` |
-| 7030 | `phonePanWanted` |
-| 7037 | `syncPhonePan` |
-| 7050 | `syncPhoneBand` |
-| 7059 | `syncPhoneLayout` |
-| 7065 | `select` |
-| 7151 | `centerOn` |
-| 7161 | · `include` |
-| 7207 | `swatchFill` |
-| 7218 | `swatchTitle` |
-| 7231 | `rowTitle` |
-| 7243 | `clearPreviewCache` |
-| 7247 | `swatchPreviewHTML` |
-| 7276 | `countText` |
-| 7292 | `barBasis` |
-| 7305 | `barShare` |
-| 7315 | `shareText` |
-| 7348 | `lgrHTML` |
-| 7362 | `subTagsHidden` |
-| 7368 | `buildLegend` |
-| 7387 | · `eyeBtn` |
-| 7393 | · `subtree` |
-| 7471 | · `rowFor` |
-| 7524 | · · · `srow` |
-| 7590 | · `each` |
-| 7595 | · `onlySubs` |
-| 7605 | · `onlyUnder` |
-| 7708 | · · `hoverKeys` |
-| 7785 | `seedHidden` |
-| 7792 | `collapseAll` |
-| 7809 | `takeGeom` |
-| 7845 | `ringsIn` |
-| 7854 | `regroup` |
-| 7883 | `hardRelayout` |
-| 7920 | `buildSearch` |
-| 7959 | · `onDocMove` |
-| 7964 | · `onVisibility` |
-| 7994 | `stopPlay` |
-| 8013 | `timelineFrame` |
-| 8021 | `playTimeline` |
-| 8054 | `sweepTo` |
-| 8069 | `endSweep` |
-| 8076 | `resetView` |
-| 8107 | `syncDimCounts` |
-| 8120 | `dimGroupCount` |
-| 8122 | `syncDimUI` |
-| 8138 | `buildTools` |
-| 8204 | · · `done` |
-| 8210 | · · `save` |
-| 8291 | · `closeCtxMenu` |
-| 8303 | · `ctxOutside` |
-| 8308 | · `ctxKey` |
-| 8315 | · `swatchButtonsHTML` |
-| 8343 | · `openCtxMenu` |
-| 8392 | · `showCtxMenu` |
-| 8412 | · `slowOf` |
-| 8418 | · `openDevMenu` |
-| 8480 | · `pickColor` |
-| 8495 | · `pickSubColors` |
-| 8512 | · `pickVisible` |
-| 8532 | · `subfolderRows` |
-| 8596 | · `folderOrderHTML` |
-| 8601 | · `buildOptions` |
-| 8624 | · `orderFor` |
-| 8626 | · `slotFor` |
-| 8628 | · `autoSlotFor` |
-| 8630 | · `subsFor` |
-| 8632 | · `subCountFor` |
-| 8634 | · `subShadeFor` |
-| 8636 | · `slotColor` |
-| 8638 | · `buildSettings` |
-| 8698 | `fitRatio` |
-| 8710 | `fitTarget` |
-| 8716 | `atFit` |
-| 8727 | `fit` |
-| 8732 | · `landed` |
-| 8744 | `zoomBy` |
-| 8788 | `ovSize` |
-| 8799 | `ovFootprint` |
-| 8812 | `ovCropped` |
-| 8819 | `ovSectors` |
-| 8844 | `ovShape` |
-| 8864 | `ovSigOf` |
-| 8883 | `ovDirWord` |
-| 8890 | `ovLabel` |
-| 8903 | `ovPaint` |
-| 8970 | `ovShow` |
-| 8986 | `ovSync` |
-| 9002 | `syncCanvasTop` |
-| 9010 | `afterPanel` |
-| 9018 | `glidePanels` |
-| 9034 | `setSheet` |
-| 9049 | `setBand` |
-| 9070 | `setPan` |
-| 9088 | `setCompactAxis` |
-| 9101 | `folderOrderNote` |
-| 9112 | `setFolderOrder` |
-| 9150 | `stashDimNav` |
-| 9159 | `restoreDimNav` |
-| 9173 | `keepRings` |
-| 9185 | `setDim` |
-| 9278 | `setUnlinkedByFolder` |
-| 9302 | `setUnlinkedTintByFolder` |
-| 9315 | `paintBars` |
-| 9337 | `barWalkStart` |
-| 9358 | `barWalkTick` |
-| 9370 | `barWalkEnd` |
-| 9378 | `setRootInOrder` |
-| 9393 | `setParentTagsOnly` |
-| 9418 | `setCountBars` |
-| 9431 | `setDevTools` |
-| 9444 | `setTimeScale` |
-| 9446 | `savePng` |
-| 9463 | · · · `layer` |
-| 9528 | `buildStats` |
-| 9541 | `esc` |
-| 9602 | `heatParse` |
-| 9607 | `heatKey` |
-| 9610 | · `p` |
-| 9614 | `heatMonday` |
-| 9619 | `heatGeom` |
-| 9630 | `heatBuild` |
-| 9677 | · `q` |
-| 9751 | `heatLevel` |
-| 9762 | `heatTile` |
-| 9782 | `heatCompute` |
-| 9796 | `heatDraw` |
-| 9905 | `heatRect` |
-| 9917 | `heatHit` |
-| 9930 | `heatShowTip` |
-| 9971 | `recentCount` |
-| 9999 | `syncRecentUI` |
-| 10039 | `buildRecentUI` |
-| 10076 | `buildHeatmapUI` |
-| 10089 | · `setHover` |
-| 10112 | · `reflow` |
-| 10188 | `drawDateUI` |
-| 10194 | `buildYears` |
-| 10242 | `fitYears` |
-| 10275 | `fitCanvas` |
-| 10286 | `dateRamp` |
-| 10291 | `scrubColor` |
-| 10294 | `rgbaHex` |
-| 10301 | `measureRibbon` |
-| 10311 | `ribbonW` |
-| 10316 | `ribbonXLinear` |
-| 10322 | `ribbonMsLinear` |
-| 10327 | `monthIndexOfMs` |
-| 10334 | `monthEndMs` |
-| 10339 | `segSpanMs` |
-| 10345 | `ribbonXCompact` |
-| 10353 | `ribbonMsCompact` |
-| 10365 | `ribbonX` |
-| 10369 | `ribbonMs` |
-| 10374 | `brushEnds` |
-| 10381 | `winEndNow` |
-| 10387 | `paintMonthBar` |
-| 10394 | `drawRibbon` |
-| 10472 | `rebuildBand` |
-| 10482 | `winTrack` |
-| 10489 | `inWinTrack` |
-| 10492 | `winSpan` |
-| 10495 | `clampWinEnd` |
-| 10503 | `winEndCentredAtPx` |
-| 10516 | `brushHit` |
-| 10528 | `showRTip` |
-| 10539 | `hideRTip` |
-| 10542 | `isoDay` |
-| 10544 | `winLabel` |
-| 10549 | `buildDateUI` |
-| 10563 | · `fieldMs` |
-| 10579 | · `xOf` |
-| 10581 | · `yOf` |
-| 10664 | · `endDrag` |
-| 10688 | · `hoverYear` |
-| 10696 | · · `yrOf` |
-| 10715 | · `onSlot` |
-| 10734 | `wantWedgeDebug` |
-| 10742 | `restOn` |
-| 10746 | `rowArcOn` |
-| 10782 | `demoOn` |
-| 10788 | `demoBusy` |
-| 10793 | `demoGroup` |
-| 10829 | `demoFind` |
-| 10979 | `demoNoteRect` |
-| 11017 | `demoBigInnerNote` |
-| 11060 | `demoCellRect` |
-| 11072 | `demoPoint` |
-| 11082 | `demoRibbonPoint` |
-| 11099 | `demoWhere` |
-| 11118 | `demoMode` |
-| 11439 | `demoFullStoryboard` |
-| 11454 | `demoLive` |
-| 11510 | `demoArrivalRect` |
-| 11523 | `demoAct` |
-| 11586 | `dragOwnsFrames` |
-| 11591 | `liveBusy` |
-| 11593 | `liveWhy` |
-| 11599 | `placeKeyOf` |
-| 11610 | `linkWeights` |
-| 11631 | `diffData` |
-| 11650 | · `missing` |
-| 11666 | `applyData` |
-| 11762 | `setWords` |
-| 11769 | `drainLive` |
-| 11777 | `stopDrain` |
-| 11901 | · · · · · · · · · · `rows` |
-| 11929 | · · · · · · · · · · `sample` |
-| 11942 | · · · · · · · · · · `at` |
-| 11950 | · · · · · · · · · · `dist` |
-| 12027 | · · · · · · · · · · `r3` |
-| 12028 | · · · · · · · · · · `r3n` |
-| 12030 | · · · · · · · · · · `bandStat` |
-| 12055 | · · · · · · · · · · · `q` |
-| 12238 | · · · · · · · · · · `take` |
-| 12247 | · · · · · · · · · · `r2` |
-| 12313 | · · · · · · · · · · `W` |
-| 12321 | · · · · · · · · · · `rows` |
-| 12371 | · · · · · · · · · · `r3` |
-| 12506 | · · · · · · · · · · `byPath` |
-| 12698 | `destroy` |
+| 4105 | · · · `angOf` |
+| 4121 | · · · `chord` |
+| 4138 | · · · `sweepA` |
+| 4140 | · · · `sweepB` |
+| 4149 | · · · · `mid` |
+| 4174 | `drawWedgeLegend` |
+| 4214 | `wedgeDebug` |
+| 4233 | `hoverHighlight` |
+| 4247 | `ownsWedge` |
+| 4255 | `isPushed` |
+| 4263 | `willShow` |
+| 4267 | `timeFactor` |
+| 4287 | `present` |
+| 4288 | `syncAlpha` |
+| 4297 | `clearAlpha` |
+| 4302 | `toRgb` |
+| 4316 | `withAlpha` |
+| 4356 | `reducedMotion` |
+| 4361 | `NOW` |
+| 4392 | `freshSkel` |
+| 4398 | `planDiff` |
+| 4455 | `measureFit` |
+| 4520 | `setFitCap` |
+| 4539 | `clearHolds` |
+| 4559 | `traceTag` |
+| 4561 | `tracePut` |
+| 4571 | `pinPlan` |
+| 4600 | `cascade` |
+| 4730 | · `clockwise` |
+| 4738 | · `windowFor` |
+| 4789 | · · `bearingNow` |
+| 4796 | · · `sweepAt` |
+| 4798 | · · `innerOld` |
+| 4803 | · · `innerNew` |
+| 4807 | · · `handAt` |
+| 4809 | · · `fillAt` |
+| 4952 | · `settle` |
+| 4984 | · `weightOf` |
+| 4987 | · `foldWeightOf` |
+| 5033 | · `staticPlan` |
+| 5043 | · `inWorld` |
+| 5058 | · `holdFold` |
+| 5073 | · · `cellsOfG` |
+| 5107 | · · `deepen` |
+| 5112 | · · `record` |
+| 5140 | · · · `byCell` |
+| 5173 | · · `roomOf` |
+| 5228 | · · · `takeCap` |
+| 5243 | · · `pairUp` |
+| 5254 | · · · `take` |
+| 5279 | · `watchdog` |
+| 5297 | · · `radiusOf` |
+| 5341 | · `packFold` |
+| 5422 | · · `rowsAt` |
+| 5432 | · · `depthWalk` |
+| 5441 | · · `thickLock` |
+| 5448 | · · `thickAt` |
+| 5463 | · · `spWalk` |
+| 5488 | · · `walkPair` |
+| 5504 | · · `walkPlan` |
+| 5687 | `probeSample` |
+| 5753 | `assignPositions` |
+| 5763 | `animateTo` |
+| 5787 | · `settle` |
+| 5797 | · `tweenDog` |
+| 5838 | `applyLayout` |
+| 5857 | `filterOn` |
+| 5874 | `takeRestDots` |
+| 5888 | `takeRest` |
+| 5898 | `restAt` |
+| 5904 | `unfilteredRest` |
+| 5951 | `neighboursOf` |
+| 5963 | `syncLazyEdges` |
+| 5982 | `pathKey` |
+| 5992 | `visible` |
+| 6024 | `mixHex` |
+| 6038 | `hoverAmount` |
+| 6043 | `hoverTo` |
+| 6069 | `hlSignature` |
+| 6079 | `hlWalk` |
+| 6111 | `hlSync` |
+| 6120 | `focusSet` |
+| 6136 | `edgeCurveGeom` |
+| 6146 | `drawFocusWeb` |
+| 6191 | `drawHover` |
+| 6222 | `nodeStyle` |
+| 6286 | `ringColors` |
+| 6297 | `outerPresence` |
+| 6309 | `mixColorArrays` |
+| 6322 | `bandColors` |
+| 6351 | `ringColorsSmooth` |
+| 6369 | `ringGradient` |
+| 6402 | `placeLogo` |
+| 6444 | `floorPx` |
+| 6464 | `measureCountFloor` |
+| 6479 | `countFloorPx` |
+| 6503 | `measureSizeScale` |
+| 6516 | `dotWhy` |
+| 6538 | `dotPx` |
+| 6608 | `syncSizeScale` |
+| 6615 | `refreshSizeScale` |
+| 6628 | `measureEdgeMult` |
+| 6635 | `syncEdgeMult` |
+| 6643 | `capEdge` |
+| 6649 | `edgePx` |
+| 6658 | `discR` |
+| 6663 | `curvatureFor` |
+| 6683 | `glostCount` |
+| 6686 | `glostPaint` |
+| 6698 | `glostStopTimer` |
+| 6703 | `glostLost` |
+| 6719 | `glostRestored` |
+| 6732 | `makeRenderer` |
+| 6836 | · · `onDocUp` |
+| 6869 | · `onResize` |
+| 6920 | · `onRightClickStage` |
+| 6932 | · `onDoubleClick` |
+| 6946 | `showTip` |
+| 6960 | `hideTip` |
+| 6977 | `goTo` |
+| 6987 | `trailBackTo` |
+| 6996 | `trailLabel` |
+| 7001 | `trailOff` |
+| 7003 | `trailRefresh` |
+| 7014 | `trailHTML` |
+| 7017 | · `crumb` |
+| 7058 | `cardHome` |
+| 7066 | `setReading` |
+| 7088 | · `onReadMq` |
+| 7110 | `phonePanWanted` |
+| 7117 | `syncPhonePan` |
+| 7130 | `syncPhoneBand` |
+| 7139 | `syncPhoneLayout` |
+| 7145 | `select` |
+| 7231 | `centerOn` |
+| 7241 | · `include` |
+| 7287 | `swatchFill` |
+| 7298 | `swatchTitle` |
+| 7311 | `rowTitle` |
+| 7323 | `clearPreviewCache` |
+| 7327 | `swatchPreviewHTML` |
+| 7356 | `countText` |
+| 7372 | `barBasis` |
+| 7385 | `barShare` |
+| 7395 | `shareText` |
+| 7428 | `lgrHTML` |
+| 7442 | `subTagsHidden` |
+| 7448 | `buildLegend` |
+| 7467 | · `eyeBtn` |
+| 7473 | · `subtree` |
+| 7551 | · `rowFor` |
+| 7604 | · · · `srow` |
+| 7670 | · `each` |
+| 7675 | · `onlySubs` |
+| 7685 | · `onlyUnder` |
+| 7788 | · · `hoverKeys` |
+| 7865 | `seedHidden` |
+| 7872 | `collapseAll` |
+| 7889 | `takeGeom` |
+| 7925 | `ringsIn` |
+| 7934 | `regroup` |
+| 7963 | `hardRelayout` |
+| 8000 | `buildSearch` |
+| 8039 | · `onDocMove` |
+| 8044 | · `onVisibility` |
+| 8074 | `stopPlay` |
+| 8093 | `timelineFrame` |
+| 8101 | `playTimeline` |
+| 8134 | `sweepTo` |
+| 8149 | `endSweep` |
+| 8156 | `resetView` |
+| 8190 | `syncDimCounts` |
+| 8203 | `dimGroupCount` |
+| 8205 | `syncDimUI` |
+| 8221 | `buildTools` |
+| 8290 | · · `done` |
+| 8296 | · · `save` |
+| 8377 | · `closeCtxMenu` |
+| 8389 | · `ctxOutside` |
+| 8394 | · `ctxKey` |
+| 8401 | · `swatchButtonsHTML` |
+| 8429 | · `openCtxMenu` |
+| 8478 | · `showCtxMenu` |
+| 8498 | · `slowOf` |
+| 8504 | · `openDevMenu` |
+| 8566 | · `pickColor` |
+| 8581 | · `pickSubColors` |
+| 8598 | · `pickVisible` |
+| 8618 | · `subfolderRows` |
+| 8682 | · `folderOrderHTML` |
+| 8687 | · `buildOptions` |
+| 8710 | · `orderFor` |
+| 8712 | · `slotFor` |
+| 8714 | · `autoSlotFor` |
+| 8716 | · `subsFor` |
+| 8718 | · `subCountFor` |
+| 8720 | · `subShadeFor` |
+| 8722 | · `slotColor` |
+| 8724 | · `buildSettings` |
+| 8784 | `fitRatio` |
+| 8796 | `fitTarget` |
+| 8802 | `atFit` |
+| 8813 | `fit` |
+| 8818 | · `landed` |
+| 8830 | `zoomBy` |
+| 8874 | `ovSize` |
+| 8885 | `ovFootprint` |
+| 8898 | `ovCropped` |
+| 8905 | `ovSectors` |
+| 8930 | `ovShape` |
+| 8950 | `ovSigOf` |
+| 8969 | `ovDirWord` |
+| 8976 | `ovLabel` |
+| 8989 | `ovPaint` |
+| 9056 | `ovShow` |
+| 9072 | `ovSync` |
+| 9088 | `syncCanvasTop` |
+| 9096 | `afterPanel` |
+| 9104 | `glidePanels` |
+| 9120 | `setSheet` |
+| 9135 | `setBand` |
+| 9156 | `setPan` |
+| 9174 | `setCompactAxis` |
+| 9187 | `folderOrderNote` |
+| 9198 | `setFolderOrder` |
+| 9236 | `stashDimNav` |
+| 9245 | `restoreDimNav` |
+| 9259 | `keepRings` |
+| 9271 | `setDim` |
+| 9364 | `setUnlinkedByFolder` |
+| 9388 | `setUnlinkedTintByFolder` |
+| 9401 | `paintBars` |
+| 9423 | `barWalkStart` |
+| 9444 | `barWalkTick` |
+| 9456 | `barWalkEnd` |
+| 9464 | `setRootInOrder` |
+| 9479 | `setParentTagsOnly` |
+| 9504 | `setCountBars` |
+| 9517 | `setDevTools` |
+| 9530 | `setTimeScale` |
+| 9532 | `savePng` |
+| 9549 | · · · `layer` |
+| 9614 | `buildStats` |
+| 9627 | `esc` |
+| 9688 | `heatParse` |
+| 9693 | `heatKey` |
+| 9696 | · `p` |
+| 9700 | `heatMonday` |
+| 9705 | `heatGeom` |
+| 9716 | `heatBuild` |
+| 9763 | · `q` |
+| 9837 | `heatLevel` |
+| 9848 | `heatTile` |
+| 9868 | `heatCompute` |
+| 9882 | `heatDraw` |
+| 9991 | `heatRect` |
+| 10003 | `heatHit` |
+| 10016 | `heatShowTip` |
+| 10057 | `recentCount` |
+| 10085 | `syncRecentUI` |
+| 10125 | `buildRecentUI` |
+| 10162 | `buildHeatmapUI` |
+| 10175 | · `setHover` |
+| 10198 | · `reflow` |
+| 10274 | `drawDateUI` |
+| 10280 | `buildYears` |
+| 10328 | `fitYears` |
+| 10361 | `fitCanvas` |
+| 10372 | `dateRamp` |
+| 10377 | `scrubColor` |
+| 10380 | `rgbaHex` |
+| 10387 | `measureRibbon` |
+| 10397 | `ribbonW` |
+| 10402 | `ribbonXLinear` |
+| 10408 | `ribbonMsLinear` |
+| 10413 | `monthIndexOfMs` |
+| 10420 | `monthEndMs` |
+| 10425 | `segSpanMs` |
+| 10431 | `ribbonXCompact` |
+| 10439 | `ribbonMsCompact` |
+| 10451 | `ribbonX` |
+| 10455 | `ribbonMs` |
+| 10460 | `brushEnds` |
+| 10467 | `winEndNow` |
+| 10473 | `paintMonthBar` |
+| 10480 | `drawRibbon` |
+| 10558 | `rebuildBand` |
+| 10568 | `winTrack` |
+| 10575 | `inWinTrack` |
+| 10578 | `winSpan` |
+| 10581 | `clampWinEnd` |
+| 10589 | `winEndCentredAtPx` |
+| 10602 | `brushHit` |
+| 10614 | `showRTip` |
+| 10625 | `hideRTip` |
+| 10628 | `isoDay` |
+| 10630 | `winLabel` |
+| 10635 | `buildDateUI` |
+| 10649 | · `fieldMs` |
+| 10665 | · `xOf` |
+| 10667 | · `yOf` |
+| 10750 | · `endDrag` |
+| 10774 | · `hoverYear` |
+| 10782 | · · `yrOf` |
+| 10801 | · `onSlot` |
+| 10820 | `wantWedgeDebug` |
+| 10828 | `restOn` |
+| 10832 | `rowArcOn` |
+| 10868 | `demoOn` |
+| 10874 | `demoBusy` |
+| 10879 | `demoGroup` |
+| 10915 | `demoFind` |
+| 11065 | `demoNoteRect` |
+| 11103 | `demoBigInnerNote` |
+| 11146 | `demoCellRect` |
+| 11158 | `demoPoint` |
+| 11168 | `demoRibbonPoint` |
+| 11185 | `demoWhere` |
+| 11204 | `demoMode` |
+| 11525 | `demoFullStoryboard` |
+| 11540 | `demoLive` |
+| 11596 | `demoArrivalRect` |
+| 11609 | `demoAct` |
+| 11672 | `dragOwnsFrames` |
+| 11677 | `liveBusy` |
+| 11679 | `liveWhy` |
+| 11685 | `placeKeyOf` |
+| 11696 | `linkWeights` |
+| 11717 | `diffData` |
+| 11736 | · `missing` |
+| 11752 | `applyData` |
+| 11848 | `setWords` |
+| 11855 | `drainLive` |
+| 11863 | `stopDrain` |
+| 11987 | · · · · · · · · · · `rows` |
+| 12015 | · · · · · · · · · · `sample` |
+| 12028 | · · · · · · · · · · `at` |
+| 12036 | · · · · · · · · · · `dist` |
+| 12113 | · · · · · · · · · · `r3` |
+| 12114 | · · · · · · · · · · `r3n` |
+| 12116 | · · · · · · · · · · `bandStat` |
+| 12141 | · · · · · · · · · · · `q` |
+| 12325 | · · · · · · · · · · `take` |
+| 12334 | · · · · · · · · · · `r2` |
+| 12400 | · · · · · · · · · · `W` |
+| 12408 | · · · · · · · · · · `rows` |
+| 12458 | · · · · · · · · · · `r3` |
+| 12593 | · · · · · · · · · · `byPath` |
+| 12789 | `destroy` |
 
-## `scripts/smoke.mjs` — 9887 lines, 13 sections, 99 functions, 179 checks
+## `scripts/smoke.mjs` — 10076 lines, 13 sections, 99 functions, 182 checks
 
 ### Sections
 
@@ -599,11 +605,11 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 | 2070–2705 | github#86 D-9, design/0015 |
 | 2706–5068 | camera |
 | 5069–6776 | date range |
-| 6777–8333 | the hub |
-| 8334–8883 | github#165 |
-| 8884–9184 | live rebuild (github#72) |
-| 9185–9418 | the run |
-| 9419–9887 | which vaults, and why |
+| 6777–8522 | the hub |
+| 8523–9072 | github#165 |
+| 9073–9373 | live rebuild (github#72) |
+| 9374–9607 | the run |
+| 9608–10076 | which vaults, and why |
 
 ### Functions
 
@@ -680,34 +686,34 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 | 6721 | · `hiddenByDefault` |
 | 6779 | `topByDegree` |
 | 6786 | `pinN` |
-| 6965 | `pinIdentityBuilds` |
-| 7041 | · · · `name` |
-| 7634 | · `norm` |
-| 7792 | · · · `mean` |
-| 7849 | · `norm` |
-| 7951 | · `bars` |
-| 7952 | · `rows` |
-| 8058 | · `f` |
-| 8062 | · `read` |
-| 8175 | · `lower` |
-| 8176 | · `read` |
-| 8248 | · `look` |
-| 8566 | · `pick` |
-| 8615 | `pressKey` |
-| 8627 | `trailState` |
-| 8628 | `selectBySearch` |
-| 8637 | `hop` |
-| 8647 | `closeCard` |
-| 8652 | `stepBack` |
-| 9146 | `fitViewport` |
-| 9170 | `settle` |
-| 9187 | `runOne` |
-| 9377 | `killBrowser` |
-| 9497 | `resolveVaults` |
-| 9584 | `buildFor` |
-| 9605 | `main` |
-| 9851 | `takeScreen` |
-| 9860 | `dropScreen` |
+| 7154 | `pinIdentityBuilds` |
+| 7230 | · · · `name` |
+| 7823 | · `norm` |
+| 7981 | · · · `mean` |
+| 8038 | · `norm` |
+| 8140 | · `bars` |
+| 8141 | · `rows` |
+| 8247 | · `f` |
+| 8251 | · `read` |
+| 8364 | · `lower` |
+| 8365 | · `read` |
+| 8437 | · `look` |
+| 8755 | · `pick` |
+| 8804 | `pressKey` |
+| 8816 | `trailState` |
+| 8817 | `selectBySearch` |
+| 8826 | `hop` |
+| 8836 | `closeCard` |
+| 8841 | `stepBack` |
+| 9335 | `fitViewport` |
+| 9359 | `settle` |
+| 9376 | `runOne` |
+| 9566 | `killBrowser` |
+| 9686 | `resolveVaults` |
+| 9773 | `buildFor` |
+| 9794 | `main` |
+| 10040 | `takeScreen` |
+| 10049 | `dropScreen` |
 
 ### Checks
 
@@ -853,42 +859,45 @@ range, not the file. Stale when `node scripts/code-map.mjs --check` fails.
 | 6859 | a soloed hub-adjacent note stays inside the hub's own radius |
 | 6908 | the mark yields to the hub and comes back |
 | 6934 | a pin hidden by a filter is skipped, not released |
-| 6998 | a pin is stored by the note's path, not by its position |
-| 7106 | every unlinked note wears the (unlinked) swatch |
-| 7138 | the (unlinked) row's right-click toggle moves unlinked notes into their folder |
-| 7194 | the (unlinked) row's right-click tint toggle recolours notes without moving them |
-| 7247 | the (unlinked) row opens its menu with no notes in it |
-| 7300 | the (unlinked) row's count is parenthesised while kept separate, plain once joined |
-| 7317 | legend count bars scale to the largest visible folder |
-| 7551 | the thinnest count bar survives a hover in pixels, not just in CSS |
-| 7667 | the count bars walk on the cascade's clock and land on the resting layout |
-| 7726 | a bar that loses its folder shrinks over the cascade instead of blinking out |
-| 7844 | the legend's swatch and count bar follow the token across a theme flip, with the picker |
-| 7941 | count bars are on by default, and the settings toggle removes every bar |
-| 8000 | the picker's contrast numbers are the harness's |
-| 8045 | the picker repaints itself on a theme change, with no rebuild |
-| 8106 | the picker draws the disc's own dot sizes |
-| 8159 | the picker's ladder is the ladder the disc draws |
-| 8241 | the picker's settings surface holds every slot without scrolling sideways |
-| 8307 | the picker stays inside the mount |
-| 8353 | the disc's right-click does nothing until Developer debug is on |
-| 8389 | a right-click on a note still pins it, and opens no developer menu |
-| 8430 | the developer menu's grid item draws the wedge overlay |
-| 8474 | the grid drawn from the menu is the whole grid, and no dot moves to get it |
-| 8512 | the grid's key sits bottom left, clear of every button over the graph |
-| 8561 | the developer menu's slow motion reaches the animation clock |
-| 8599 | focus web stays above dim notes |
-| 8659 | walk framing keeps the visible focus web on canvas |
-| 8762 | only a hop lengthens the trail |
-| 8781 | stepping back never re-collects a hop |
-| 8798 | a crumb click truncates the trail at the crumb |
-| 8813 | the trail is not layout |
-| 8836 | the page claims no keyboard shortcut |
-| 8859 | re-selecting the same note keeps the trail, and a filter does not clear it |
-| 8937 | a live rebuild with the same data moves nothing |
-| 8953 | a rebuild waits for a drag, and a right-click is not a drag |
-| 9002 | the invalidation registry names every cache a live rebuild stales |
-| 9011 | a live rebuild lands on the layout a fresh relayout gives |
-| 9043 | a live rebuild re-arms the chip, so a note that arrives inside its window is lit |
-| 9087 | word counts land by path, which is the only thing a live rebuild keeps |
-| 9131 | an idle PNG export carries the graph, not just the background and the logo |
+| 6987 | linked to pins keeps the pins and their direct links, inside the locked rings |
+| 7048 | linked to pins: no dot outgrows its two resting sizes and no pin grows, walking on and off |
+| 7094 | linked to pins survives a live rebuild, and takes in a note that links to a pin |
+| 7187 | a pin is stored by the note's path, not by its position |
+| 7295 | every unlinked note wears the (unlinked) swatch |
+| 7327 | the (unlinked) row's right-click toggle moves unlinked notes into their folder |
+| 7383 | the (unlinked) row's right-click tint toggle recolours notes without moving them |
+| 7436 | the (unlinked) row opens its menu with no notes in it |
+| 7489 | the (unlinked) row's count is parenthesised while kept separate, plain once joined |
+| 7506 | legend count bars scale to the largest visible folder |
+| 7740 | the thinnest count bar survives a hover in pixels, not just in CSS |
+| 7856 | the count bars walk on the cascade's clock and land on the resting layout |
+| 7915 | a bar that loses its folder shrinks over the cascade instead of blinking out |
+| 8033 | the legend's swatch and count bar follow the token across a theme flip, with the picker |
+| 8130 | count bars are on by default, and the settings toggle removes every bar |
+| 8189 | the picker's contrast numbers are the harness's |
+| 8234 | the picker repaints itself on a theme change, with no rebuild |
+| 8295 | the picker draws the disc's own dot sizes |
+| 8348 | the picker's ladder is the ladder the disc draws |
+| 8430 | the picker's settings surface holds every slot without scrolling sideways |
+| 8496 | the picker stays inside the mount |
+| 8542 | the disc's right-click does nothing until Developer debug is on |
+| 8578 | a right-click on a note still pins it, and opens no developer menu |
+| 8619 | the developer menu's grid item draws the wedge overlay |
+| 8663 | the grid drawn from the menu is the whole grid, and no dot moves to get it |
+| 8701 | the grid's key sits bottom left, clear of every button over the graph |
+| 8750 | the developer menu's slow motion reaches the animation clock |
+| 8788 | focus web stays above dim notes |
+| 8848 | walk framing keeps the visible focus web on canvas |
+| 8951 | only a hop lengthens the trail |
+| 8970 | stepping back never re-collects a hop |
+| 8987 | a crumb click truncates the trail at the crumb |
+| 9002 | the trail is not layout |
+| 9025 | the page claims no keyboard shortcut |
+| 9048 | re-selecting the same note keeps the trail, and a filter does not clear it |
+| 9126 | a live rebuild with the same data moves nothing |
+| 9142 | a rebuild waits for a drag, and a right-click is not a drag |
+| 9191 | the invalidation registry names every cache a live rebuild stales |
+| 9200 | a live rebuild lands on the layout a fresh relayout gives |
+| 9232 | a live rebuild re-arms the chip, so a note that arrives inside its window is lit |
+| 9276 | word counts land by path, which is the only thing a live rebuild keeps |
+| 9320 | an idle PNG export carries the graph, not just the background and the logo |

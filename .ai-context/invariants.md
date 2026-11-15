@@ -2893,6 +2893,36 @@ Three numbers hang off the same decision:
   persisted, so they must not quietly edit something that is. Releasing was the first
   version: hiding a folder dropped every pin in it and unhiding did not bring them back.
 
+## Linked to pins is a filter, and a filter never grows a pin (github#209)
+
+*Linked to pins* (`state.pinLinks`, the View row's toggle) keeps the pinned notes and every note
+one link from any of them, in either direction, and hides the rest through `visible()`, so it is
+a filter like the legend and the date range: `filterOn()` counts it, `unfilteredRest()` clears
+it while the rest is taken, the disc re-packs inside the locked rings, and the count floor
+applies. Every pin anchors, whatever else is filtered, and the other filters still intersect.
+It mounts off and is never persisted. The last unpin, Refresh and the toggle each end it, a live
+rebuild keeps it, and a pin change while it is on re-packs through the cascade instead of the
+hub's move-only tween. The membership is cached on the pin list and its version, and dropped
+on every data change.
+
+**A pinned note draws no bigger than it does on the unfiltered disc while a filter holds it.**
+A pin keeps all of its links on screen under this filter, so its link share and the count
+floor grew its dot, and the hub multiplied that: the demo vault's busiest pin went from 30.4 to
+58.2 px and met the second pin, the tag vault's two from +2.7 to -46.9 px apart. The hold is
+`restAt(id)` and rides the count floor's clock (`pinCapped()`: the destination at rest, either
+end while a cascade walks), so switching the filter off never pops a pin up first. Under the
+filter each pin's radius equals its resting radius on all five fixtures.
+
+```
+node scripts/smoke.mjs --only "linked to pins"
+```
+
+Three checks: the set is exactly the pins and their links among what was drawn, with the
+geometry lock unchanged, the floor equal to the formula, the pins unchanged and a fresh layout
+moving nothing, then the full disc back on off and on clearing the pins; no dot passes 1.05x the
+larger of its two rests and no pin grows while it walks; and a live rebuild keeps it, hiding an
+unlinked arrival and showing one linked to a pin. Numbers in `changelog-detail.md`, 2026-11-15.
+
 ## The mark yields to the hub by fading, not by switching off
 
 `hidden` popped the mark out on the frame the first pin landed, while the note it was
