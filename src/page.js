@@ -959,6 +959,9 @@ function mountVaultGraph(root, data, deps) {
   var visDst = dict();
   var visEase = 1;
   var countFloorFrom = 0, countFloorTo = 0;
+  // github#209 -- whether a filter holds the pins, at either end of the walk
+  var pinCapFrom = false, pinCapTo = false;
+  function pinCapped() { return visEase >= 1 ? pinCapTo : pinCapFrom || pinCapTo; }
   // github#186
   /** @type {Record<string, Record<string, number>>} */
   var basisDegrees = dict();
@@ -1350,6 +1353,7 @@ function mountVaultGraph(root, data, deps) {
     leftGroup = dict();
     visSrc = visDst = rankVisible(willShow); visEase = 1;
     countFloorFrom = countFloorTo = measureCountFloor();
+    pinCapFrom = pinCapTo = filterOn();
     lazyAdded = []; lazyShown = null;
     neighbourCache = null;
     focusSetCache = { key: undefined, set: null };
@@ -4286,6 +4290,7 @@ function mountVaultGraph(root, data, deps) {
     // github#186 -- the rank follows what is on screen
     visSrc = visDst = rankVisible(willShow); visEase = 1;
     countFloorFrom = countFloorTo = measureCountFloor();
+    pinCapFrom = pinCapTo = filterOn();
     // github#40, design/0012
     trailRefresh();
   }
@@ -4624,6 +4629,7 @@ function mountVaultGraph(root, data, deps) {
         cur[id] = a + (b - a) * visEase;
       });
       countFloorFrom = countFloorPx(); countFloorTo = measureCountFloor();
+      pinCapFrom = pinCapped(); pinCapTo = filterOn();
       visSrc = cur; visDst = rankVisible(willShow); visEase = 0;
     })();
     // github#86 -- only the switch's own cascade draws stand-ins
@@ -6766,7 +6772,10 @@ function mountVaultGraph(root, data, deps) {
         if (foldSizes && edgeCap[id] !== undefined) r.size = Math.min(r.size, edgeCap[id] * pxPerUnit);
         if (foldSizes && r.size === 0) r.hidden = true;
         if (isPinned(id)) {
-          r.size = (r.size || a.size) * hubSizeMult();
+          var pinPx = r.size || a.size;
+          // github#209 -- a filter never grows a pin past its unfiltered size
+          if (restHiU[id] !== undefined && pinCapped()) pinPx = Math.min(pinPx, restAt(id));
+          r.size = pinPx * hubSizeMult();
           r.zIndex = 3;
         }
         return r;

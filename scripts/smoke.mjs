@@ -6979,6 +6979,8 @@ const PIN_LINKS_JS = `
       });
       return Object.keys(set).sort(); },
     same: function (a, b) { return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); },
+    pinPx: function () { return __vg.pinned().map(function (id) {
+      return __vg.renderer.scaleSize(__vg.renderer.getNodeDisplayData(id).size); }); },
     floor: function () { return __vg.dotWhy(__vg.graph.nodes()[0]).countFloorPx; }
   };`;
 
@@ -6994,8 +6996,11 @@ check("linked to pins keeps the pins and their direct links, inside the locked r
     live: __vg.pinLinksLive(), filtered: __vg.filterOn() }; })()`);
   const ids = await pinN(p, 2);
   const armed = await p.j(`__pl.ui()`);
+  const pinRest = await p.j(`__pl.pinPx()`);
   await p.eval(`__pl.click(); void 0`);
   await settle(p);
+  const pinOn = await p.j(`__pl.pinPx()`);
+  const pinGrow = Math.max(...pinOn.map((v, i) => Math.abs(v - pinRest[i])));
   const all = JSON.stringify(r0.all);
   const two = await p.j(`(function(){ var d = __pl.drawn(), w = __pl.want(${all});
     var floor = __pl.floor(), want = Math.min(7.5, 1.5 + 0.7 * Math.log2(${r0.all.length} / Math.max(1, d.length)));
@@ -7026,16 +7031,64 @@ check("linked to pins keeps the pins and their direct links, inside the locked r
              !!armed && !armed.disabled && armed.pressed === "false" &&
              two.ui.pressed === "true" && two.live && two.filtered && two.same && two.n < r0.all.length &&
              two.lock && two.floorOff < 1e-6 && parity.moved === 0 && parity.worstSize < 0.02 &&
+             pinOn.length === 2 && pinGrow < 0.05 &&
              one.same && one.n <= two.n &&
              off.same && !off.live && off.ui.pressed === "false" &&
              cleared.same && !cleared.live && cleared.ui.pressed === "false" && cleared.ui.disabled;
   return { ok, detail: `idle ${JSON.stringify(idle)}, a click with nothing pinned left ${r0.all.length} drawn; ` +
                        `two pins: ${two.n} drawn (want ${two.wantN}${two.same ? "" : ", NOT THE SAME SET"}), ` +
                        `rings ${two.lock ? "locked" : "MOVED"}, floor ${two.floor}px (want ${two.floorWant}), ` +
+                       `pins ${pinRest.map((v) => v.toFixed(1)).join("/")}px -> ${pinOn.map((v) => v.toFixed(1)).join("/")}px, ` +
                        `a fresh layout moves ${parity.moved}, resizes by ${parity.worstSize}px at most; ` +
                        `one pin: ${one.n} (want ${one.wantN}); off: ${off.n}; on, then pins cleared: ` +
                        `${cleared.n}, toggle ${JSON.stringify(cleared.ui)}` };
 }, { on: "all" });
+
+// github#209
+check("linked to pins: no dot outgrows its two resting sizes and no pin grows, walking on and off", async (p) => {
+  const storedWas = await storeSnap(p);
+  await p.eval(PIN_LINKS_JS);
+  await pinN(p, 2);
+  await p.eval(`window.__plw = { sizes: function () { var out = {};
+      __vg.graph.forEachNode(function (id) { var d = __vg.renderer.getNodeDisplayData(id);
+        if (d && !d.hidden && (__vg.alpha[id] || 0) > 0.004) out[id] = __vg.renderer.scaleSize(d.size); });
+      return out; },
+    walk: function (on) { return new Promise(function (done) {
+      var peak = {}, frames = 0, t0 = performance.now();
+      __vg.setPinLinks(on);
+      (function tick() { var s = window.__plw.sizes(); frames++;
+        for (var k in s) if (!(s[k] <= peak[k])) peak[k] = s[k];
+        if ((frames > 3 && !__vg.demo.busy()) || performance.now() - t0 > 15000) done({ peak: peak, frames: frames });
+        else requestAnimationFrame(tick); })(); }); } }; void 0`);
+  await p.eval(`window.__plw.restOff = window.__plw.sizes(); void 0`);
+  await p.eval(`window.__plw.walk(true).then(function (r) { window.__plw.on = r; }); void 0`);
+  for (let i = 0; i < 80 && !(await p.j(`!!window.__plw.on`)); i++) await sleep(250);
+  await settle(p);
+  await p.eval(`window.__plw.restOn = window.__plw.sizes(); void 0`);
+  await p.eval(`window.__plw.walk(false).then(function (r) { window.__plw.off = r; }); void 0`);
+  for (let i = 0; i < 80 && !(await p.j(`!!window.__plw.off`)); i++) await sleep(250);
+  await settle(p);
+  const r = await p.j(`(function(){ var w = window.__plw, pins = __vg.pinned(), worst = 0, who = "", pinWorst = 0;
+    if (!w.on || !w.off) return { stuck: true };
+    [w.on, w.off].forEach(function (walk) {
+      Object.keys(walk.peak).forEach(function (id) {
+        var a = w.restOff[id], b = w.restOn[id], rest = Math.max(a || 0, b || 0);
+        if (pins.indexOf(id) >= 0) { pinWorst = Math.max(pinWorst, walk.peak[id] - (a || 0)); return; }
+        var over = walk.peak[id] / Math.max(rest, 1e-6);
+        if (over > worst) { worst = over; who = id; }
+      });
+    });
+    return { frames: [w.on.frames, w.off.frames], worst: +worst.toFixed(4), who: who, pinWorst: +pinWorst.toFixed(3),
+             shown: [Object.keys(w.restOff).length, Object.keys(w.restOn).length] }; })()`);
+  await p.eval(`__vg.clearPins(); void 0`);
+  await settle(p);
+  await storeBack(p, storedWas);
+  if (r.stuck) return { ok: false, detail: "a walk never finished" };
+  const ok = r.worst <= 1.05 && r.pinWorst <= 0.05;
+  return { ok, detail: `${r.shown[0]} -> ${r.shown[1]} -> ${r.shown[0]} drawn over ${r.frames.join(" + ")} frames; ` +
+                       `worst dot ${r.worst}x the larger of its two rests (bound 1.05), ` +
+                       `pins grew by ${r.pinWorst}px at most (bound 0.05)` };
+}, { on: WALK, clock: "real" });
 
 // github#209
 check("linked to pins survives a live rebuild, and takes in a note that links to a pin", async (p) => {
@@ -7077,7 +7130,7 @@ check("linked to pins survives a live rebuild, and takes in a note that links to
     __vg.graph.forEachNode(function (i, a) { if (a.path === "__live/Zz Pin Link Probe.md") probe = i; });
     return { live: __vg.pinLinksLive(), n: __pl.drawn().length,
              probeShown: probe !== null && (__vg.alpha[probe] || 0) > 0.999 }; })()`);
-  // github#209 -- pins first: a rebuild retakes the ring lock without the hub's notes
+  // github#209 -- pins first: a rebuild retakes the ring lock
   await p.eval(`__vg.clearPins(); void 0`);
   await settle(p);
   const after = await p.j(`__vg.pinLinksLive()`);
